@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 // Import configurations or constants
 import { ConfigModule } from '../config/config.module';
 import { ConfigService } from '../config/config.service';
+import { SubmitData } from 'src/submission/entities/submission.entity';
 
 @Module({
   imports: [
@@ -18,8 +19,8 @@ import { ConfigService } from '../config/config.service';
         username: configService.getDbUsername,
         password: configService.getDbPassword,
         database: configService.getDbName,
-        entities: [],
-        synchronize: false,
+        entities: [SubmitData],
+        synchronize: true,
         extra: {
           ...configService.getSslConfig,
         },
